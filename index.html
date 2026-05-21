@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: black;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ÁREA DO SISTEMA */
+        .space {
+            position: relative;
+
+            width: 950px;
+            height: 950px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ESTRELAS */
+        .stars {
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            background-image:
+                radial-gradient(white 1px, transparent 1px);
+
+            background-size: 50px 50px;
+
+            opacity: 0.5;
+        }
+
+        /* SOL */
+        .sun {
+            position: absolute;
+
+            width: 130px;
+            height: 130px;
+
+            border-radius: 50%;
+
+            background-image: url("sun.png");
+            background-size: cover;
+            background-position: center;
+
+            transition: all 2s;
+
+            z-index:10;
+
+            box-shadow:
+                0 0 30px orange,
+                0 0 60px orange,
+                0 0 100px rgba(255, 165, 0, 0.5);
+        }
+
+        .sun:hover {
+            transform: scale(6.0);
+        }
+
+        /* ÓRBITAS */
+        .orbit {
+            position: absolute;
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+
+            border-radius: 50%;
+
+            animation: rotate linear infinite;
+        }
+
+        /* PLANET WRAPPER */
+        .planet-wrapper {
+            position: absolute;
+
+            top: -20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+        }
+
+        /* PLANETAS */
+        .planet {
+            border-radius: 50%;
+
+            background-size: cover;
+            background-position: center;
+
+            animation: spin linear infinite;
+
+            cursor: pointer;
+        }
+
+        /* ======================= */
+        /* MERCÚRIO */
+        /* ======================= */
+
+        .orbit1 {
+            z-index: 9;
+
+            width: 180px;
+            height: 180px;
+
+            animation-duration: 5s;
+        }
+
+        .mercury {
+            width: 20px;
+            height: 20px;
+
+            background-image: url("mercury.png");
+
+            animation-duration: 3s;
+        }
+
+        /* ======================= */
+        /* VÊNUS */
+        /* ======================= */
+
+        .orbit2 {
+            z-index: 8;
+
+            width: 250px;
+            height: 250px;
+
+            animation-duration: 8s;
+        }
+
+        .venus {
+            width: 28px;
+            height: 28px;
+
+            background-image: url("venus.png");
+
+            animation-duration: 4s;
+        }
+
+        /* ======================= */
+        /* TERRA */
+        /* ======================= */
+
+        .orbit3 {
+            z-index: 7;
+
+            width: 330px;
+            height: 330px;
+
+            animation-duration: 12s;
+        }
+
+        .earth {
+            width: 32px;
+            height: 32px;
+
+            background-image: url("earth.png");
+
+            animation-duration: 2s;
+        }
+
+        /* ======================= */
+        /* MARTE */
+        /* ======================= */
+
+        .orbit4 {
+            z-index: 6;
+
+            width: 410px;
+            height: 410px;
+
+            animation-duration: 16s;
+        }
+
+        .mars {
+            width: 25px;
+            height: 25px;
+
+            background-image: url("mars.png");
+
+            animation-duration: 3s;
+        }
+
+        /* ======================= */
+        /* JÚPITER */
+        /* ======================= */
+
+        .orbit5 {
+            z-index: 5;
+
+            width: 520px;
+            height: 520px;
+
+            animation-duration: 24s;
+        }
+
+        .jupiter {
+            width: 55px;
+            height: 55px;
+
+            background-image: url("jupiter.png");
+
+            animation-duration: 5s;
+        }
+
+        /* ======================= */
+        /* SATURNO */
+        /* ======================= */
+
+        .orbit6 {
+            z-index: 4;
+
+            width: 650px;
+            height: 650px;
+
+            animation-duration: 30s;
+        }
+
+        .saturn {
+            width: 50px;
+            height: 50px;
+
+            background-image: url("saturn.png");
+
+            animation-duration: 5s;
+        }
+
+        /* ======================= */
+        /* URANO */
+        /* ======================= */
+
+        .orbit7 {
+            z-index: 3;
+
+            width: 760px;
+            height: 760px;
+
+            animation-duration: 38s;
+        }
+
+        .uranus {
+            width: 42px;
+            height: 42px;
+
+            background-image: url("uranus.png");
+
+            animation-duration: 4s;
+        }
+
+        /* ======================= */
+        /* NETUNO */
+        /* ======================= */
+
+        .orbit8 {
+            z-index: 2;
+
+            width: 880px;
+            height: 880px;
+
+            animation-duration: 45s;
+        }
+
+        .neptune {
+            width: 40px;
+            height: 40px;
+
+            background-image: url("neptune.png");
+
+            animation-duration: 4s;
+        }
+
+        /* ======================= */
+        /* CAIXAS DE TEXTO */
+        /* ======================= */
+
+        .info {
+            position: absolute;
+
+            top: -10px;
+            left: 60px;
+
+            width: 220px;
+
+            padding: 15px;
+
+            background: white;
+
+            color: black;
+
+            border-radius: 15px;
+
+            text-align: left;
+
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+
+            pointer-events: none;
+
+            z-index: 999;
+
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .info h2 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .info p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* HOVER INFO */
+        .planet-wrapper:hover .info {
+            opacity: 1;
+        }
+
+        /* ANIMAÇÕES */
+
+        /* TRANSLAÇÃO */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ROTAÇÃO */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="space">
+
+        <!-- ESTRELAS -->
+        <div class="stars"></div>
+
+        <!-- SOL -->
+        <div class="sun"></div>
+
+        <!-- MERCÚRIO -->
+        <div class="orbit orbit1">
+
+            <div class="planet-wrapper">
+
+                <div class="planet mercury"></div>
+
+                <div class="info">
+                    <h2>Mercúrio</h2>
+                    <p>O menor planeta do Sistema Solar.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VÊNUS -->
+        <div class="orbit orbit2">
+
+            <div class="planet-wrapper">
+
+                <div class="planet venus"></div>
+
+                <div class="info">
+                    <h2>Vênus</h2>
+                    <p>O planeta mais quente do Sistema Solar.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TERRA -->
+        <div class="orbit orbit3">
+
+            <div class="planet-wrapper">
+
+                <div class="planet earth"></div>
+
+                <div class="info">
+                    <h2>Terra</h2>
+                    <p>O único planeta conhecido com vida.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MARTE -->
+        <div class="orbit orbit4">
+
+            <div class="planet-wrapper">
+
+                <div class="planet mars"></div>
+
+                <div class="info">
+                    <h2>Marte</h2>
+                    <p>Conhecido como o planeta vermelho.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- JÚPITER -->
+        <div class="orbit orbit5">
+
+            <div class="planet-wrapper">
+
+                <div class="planet jupiter"></div>
+
+                <div class="info">
+                    <h2>Júpiter</h2>
+                    <p>O maior planeta do Sistema Solar.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SATURNO -->
+        <div class="orbit orbit6">
+
+            <div class="planet-wrapper">
+
+                <div class="planet saturn"></div>
+
+                <div class="info">
+                    <h2>Saturno</h2>
+                    <p>Famoso pelos seus anéis.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- URANO -->
+        <div class="orbit orbit7">
+
+            <div class="planet-wrapper">
+
+                <div class="planet uranus"></div>
+
+                <div class="info">
+                    <h2>Urano</h2>
+                    <p>Possui rotação inclinada.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NETUNO -->
+        <div class="orbit orbit8">
+
+            <div class="planet-wrapper">
+
+                <div class="planet neptune"></div>
+
+                <div class="info">
+                    <h2>Netuno</h2>
+                    <p>O planeta mais distante do Sol.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
